@@ -10,43 +10,44 @@
  */
 class Solution {
 public:
-    bool isPalindrome(ListNode* head) {
-        if (head == NULL || head->next == NULL)
-            return true;
-
-        ListNode* slow = head;
-        ListNode* fast = head;
-
-        while (fast != NULL && fast->next != NULL) {
-            slow = slow->next;
-            fast = fast->next->next;
-        }
-
-        
-        ListNode* prev = NULL;
-        ListNode* temp = slow;
-
-        while (temp != NULL) {
+    ListNode* reverseLL(ListNode* head){
+        ListNode* prev=NULL;
+        ListNode* temp =head;
+        while(temp != nullptr){
             ListNode* front = temp->next;
-            temp->next = prev;
-            prev = temp;
-            temp = front;
+            temp->next=prev;
+            prev=temp;
+            temp=front;
+        }
+        return prev;
+    }
+    bool isPalindrome(ListNode* head) {
+        if(head == nullptr || head->next == nullptr) return true;
+
+        ListNode* slow=head;
+        ListNode* fast = head;
+        while(fast != nullptr && fast->next != nullptr ){
+            slow=slow->next;
+            fast=fast->next->next;
+        }
+        if(fast != nullptr){
+            slow=slow->next;
         }
 
-       
-        ListNode* first = head;
-        ListNode* second = prev;
+        ListNode* secondhead=reverseLL(slow);
 
-        while (second != NULL) {
+        ListNode* first=head;
+        ListNode* second=secondhead;
 
-            if (first->val != second->val)
-                return false;
-                
+        while(second != nullptr){
+            if(first->val != second->val) return false;
 
-            first = first->next;
-            second = second->next;
+            first=first->next;
+            second=second->next;
         }
 
+        reverseLL(secondhead);
         return true;
+
     }
 };
