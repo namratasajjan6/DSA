@@ -11,28 +11,33 @@
 class Solution {
 public:
     ListNode* mergeTwoLists(ListNode* list1, ListNode* list2) {
-        vector<int> values;
+        
 
-        ListNode* temp=list1;
+        ListNode* temp1=list1;
+        ListNode* temp2=list2;
 
-        while(temp!= nullptr){
-            values.push_back(temp->val);
-            temp=temp->next;
-        }
-
-        temp=list2;
-        while(temp!= nullptr){
-            values.push_back(temp->val);
-            temp=temp->next;
-        }
-        sort(values.begin(),values.end());
         ListNode* dummy=new ListNode(0);
         ListNode* tail = dummy;
 
-        for(int value : values){
-            tail->next=new ListNode(value);
+        while(temp1!=nullptr && temp2!=nullptr){
+            if(temp1->val < temp2->val){
+                tail->next=temp1;
+                temp1=temp1->next;
+            }
+            else{
+                tail->next=temp2;
+                temp2=temp2->next;
+            }
             tail=tail->next;
         }
+        if(temp1 != nullptr)
+            tail->next = temp1 ;
+        else
+            tail->next = temp2;
+
+        
+
+        
         return dummy->next;
     }
 };
