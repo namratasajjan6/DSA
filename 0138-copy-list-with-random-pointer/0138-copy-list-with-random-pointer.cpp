@@ -19,22 +19,38 @@ public:
     Node* copyRandomList(Node* head) {
         if(head == nullptr) return nullptr;
 
-        Node* current = head;
-        unordered_map<Node*,Node*> nodeMap;
+        Node* curr = head;
+        while(curr != nullptr){
+            Node* copy=new Node(curr->val);
 
-        while(current != nullptr){
-            nodeMap[current]=new Node(current->val);
-            current=current->next;
+            copy->next=curr->next;
+            curr->next=copy;
+
+            curr=copy->next;
         }
 
-        current = head;
-        while(current != nullptr){
-            nodeMap[current]->next=nodeMap[current->next];
-            nodeMap[current]->random=nodeMap[current->random];
-            current=current->next;
+        curr=head;
+        while(curr != nullptr){
+
+            curr->next->random=curr->random ? curr->random->next:nullptr;
+
+            curr=curr->next->next;
         }
 
-        return nodeMap[head];
+        curr=head;
+        Node* cloneHead=curr->next;
+
+        while(curr!= nullptr){
+
+            Node* copy=curr->next;
+
+            curr->next=copy->next;
+
+            if(copy->next!= nullptr) copy->next=copy->next->next;
+
+            curr=curr->next;
+        }
+        return cloneHead;
 
     }
 };
